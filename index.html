@@ -1,125 +1,897 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bovotech Solutions: desenvolvimento de software e sistemas sob medida para simplificar processos e impulsionar negócios.">
-  <meta name="theme-color" content="#ffffff">
-  <title>Bovotech Solutions | Tecnologia que impulsiona negócios</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="BovoTech Solutions — desenvolvimento de software e sistemas sob medida. Ideias inteligentes, soluções digitais que fazem acontecer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='100' y2='100' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2312BDEB'/%3E%3Cstop offset='.5' stop-color='%230B5FFF'/%3E%3Cstop offset='1' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' fill-rule='evenodd' d='M12 8h43c19 0 31 11 31 25 0 10-6 17-14 20 10 3 16 11 16 21 0 13-12 21-30 21H20zM36 23h16c8 0 12 3.5 12 10s-4 10-12 10H36zM36 58h18c9 0 13 4 13 11s-4 11-13 11H36z'/%3E%3Cpath fill='url(%23g)' d='M7 96 45 50 36 38 67 22 63 55 53 46 19 85 22 93z'/%3E%3C/svg%3E">
+<title>BovoTech Solutions — Tecnologia que impulsiona negócios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0B5FFF; --blue-2:#0A3DCC; --cyan:#12BDEB; --cyan-ink:#0284C7; --violet:#7C3AED; --mint:#0B8A5F;
+  --navy:#0A1633; --ink:#0A1633; --muted:#4E5D7E;
+  --bg:#F5F8FF; --surface:#FFFFFF; --surface-2:#EAF1FE; --line:#D9E4F7;
+  --radius:22px; --shadow:0 24px 60px -28px rgba(20,50,140,.30);
+  --font-d:"Sora",system-ui,sans-serif; --font-b:"Manrope",system-ui,sans-serif; --font-m:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important} }
+body{margin:0;font-family:var(--font-b);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img,svg{display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-d);line-height:1.08;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--font-m);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:2px}
+.section{padding:clamp(72px,10vw,124px) 0}
+.sec-head{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:end;margin-bottom:52px}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;margin-top:18px}
+.sec-head h2 em{font-style:normal;color:var(--blue)}
+.sec-head .lead{color:var(--muted);font-size:1.05rem;max-width:44ch}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:14px 26px;border-radius:16px;font-weight:800;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font-b);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;box-shadow:0 16px 34px -12px rgba(80,70,230,.55)}
+.btn-ghost{background:transparent;color:inherit;border-color:var(--line)}
+.btn-white{background:#fff;color:var(--blue-2);border-color:var(--line)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translate(3px,-3px)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* ---------- Logo ---------- */
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:50px;height:50px;flex:none;filter:drop-shadow(0 8px 16px rgba(80,90,230,.35))}
+.logo-word{line-height:1}
+.logo-word .name{font-family:var(--font-d);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;color:var(--navy)}
+.logo-word .sub{display:block;font-family:var(--font-b);font-weight:700;font-size:.62rem;letter-spacing:.58em;color:var(--cyan-ink);margin-top:5px;text-transform:uppercase}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,box-shadow .3s,border-color .3s;border-bottom:1px solid transparent;background:color-mix(in srgb,#fff 72%,transparent);backdrop-filter:blur(16px)}
+.nav.scrolled{background:color-mix(in srgb,#fff 90%,transparent);border-color:var(--line);box-shadow:0 12px 40px -24px rgba(20,50,140,.35)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:700;font-size:.95rem;color:var(--muted);padding:10px 14px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-links a.btn-primary,.nav-links a.btn-primary:hover{color:#fff;background:linear-gradient(120deg,var(--blue),var(--violet))}
+.nav-cta{min-height:46px;padding:11px 20px;border-radius:14px}
+.menu-btn{display:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);width:48px;height:48px;border-radius:14px;cursor:pointer;font-size:1.2rem}
+@media(max-width:900px){
+  .menu-btn{display:grid;place-items:center}
+  .nav-links{position:absolute;top:calc(100% + 8px);left:20px;right:20px;flex-direction:column;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{color:var(--ink)!important;justify-content:space-between}
+  .nav-links .btn{justify-content:center;color:#fff!important}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:radial-gradient(900px 520px at 88% -10%,rgba(18,189,235,.20),transparent 60%),radial-gradient(820px 600px at -10% 110%,rgba(124,58,237,.16),transparent 60%),linear-gradient(165deg,#EEF5FF,#FFFFFF 58%,#F3EFFF);color:var(--ink);overflow:hidden;padding:172px 0 0}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(80,120,220,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(80,120,220,.10) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 78%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:84px}
+.hero .eyebrow{color:var(--cyan-ink)}
+.hero h1{font-size:clamp(2.7rem,6.2vw,4.9rem);font-weight:800;margin:22px 0 24px}
+.hero h1 .grad{background:linear-gradient(95deg,var(--cyan-ink),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--muted);font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:52ch}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:36px 0 40px}
+.hero .btn-ghost{color:var(--ink);border-color:#C4D5F5;background:rgba(255,255,255,.65)}
+.hero .btn-ghost:hover{background:#fff}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--muted);font-weight:700;font-size:.92rem}
+.hero-points span{display:inline-flex;gap:9px;align-items:center}
+.hero-points i{width:8px;height:8px;border-radius:50%;background:#12B981;box-shadow:0 0 0 5px rgba(18,185,129,.16);flex:none}
+
+/* dashboard mock */
+.dash{position:relative}
+.dash-card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:28px;padding:26px;backdrop-filter:blur(10px);box-shadow:0 40px 90px -38px rgba(30,60,160,.45)}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.dash-id{display:flex;gap:13px;align-items:center}
+.dash-id .logo-mark{width:42px;height:42px}
+.dash-id strong{font-family:var(--font-d);display:block;line-height:1.2}
+.dash-id small{color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.68rem;letter-spacing:.14em;color:var(--mint);border:1px solid rgba(11,138,95,.4);background:rgba(18,185,129,.08);padding:7px 12px;border-radius:999px}
+.live i{width:8px;height:8px;border-radius:50%;background:#12B981;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,185,129,.5)}70%{box-shadow:0 0 0 9px rgba(18,185,129,0)}100%{box-shadow:0 0 0 0 rgba(18,185,129,0)}}
+.dash-tabs{display:flex;gap:8px;background:var(--surface-2);padding:6px;border-radius:16px;margin-bottom:22px}
+.dash-tabs button{flex:1;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-family:var(--font-b);font-weight:800;font-size:.92rem;cursor:pointer;transition:.2s}
+.dash-tabs button[aria-selected="true"]{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;box-shadow:0 10px 24px -10px rgba(80,70,230,.8)}
+.dash-metric{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.dash-metric small{color:var(--muted);font-weight:700}
+.dash-metric strong{font-family:var(--font-d);font-size:1.7rem;color:var(--blue)}
+.bars{display:flex;align-items:flex-end;gap:9px;height:118px;margin:16px 0 20px;padding:0 2px}
+.bars i{flex:1;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,rgba(91,147,255,.65),rgba(91,147,255,.22));transition:height .7s cubic-bezier(.22,1,.36,1)}
+.bars i.hot{background:linear-gradient(180deg,var(--cyan),var(--violet))}
+.dash-rows{display:grid;gap:10px}
+.dash-row{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#F6F9FF;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.92rem}
+.dash-row b{font-weight:800}
+.dash-row span{color:var(--muted)}
+.chip{font-family:var(--font-m);font-size:.66rem;letter-spacing:.1em;padding:5px 10px;border-radius:999px;background:rgba(18,185,129,.14);color:var(--mint);white-space:nowrap}
+.chip.blue{background:rgba(91,147,255,.16);color:var(--blue-2)}
+.float-tag{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);font-weight:800;font-size:.88rem;padding:13px 18px;border-radius:16px;box-shadow:0 24px 50px -20px rgba(30,60,160,.45);border:1px solid var(--line);animation:floaty 5s ease-in-out infinite}
+.float-tag .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);color:var(--blue);font-family:var(--font-m);font-size:.8rem;flex:none}
+.tag-a{top:-24px;left:-14px}
+.tag-b{bottom:-22px;right:-8px;animation-delay:-2.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.marquee{position:relative;border-top:1px solid var(--line);background:rgba(255,255,255,.55);padding:20px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 30s linear infinite}
+.marquee span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--font-m);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#5B6E96;white-space:nowrap}
+.marquee span::after{content:"✦";color:var(--violet);font-size:.7rem}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+@media(max-width:980px){ .hero-in{grid-template-columns:1fr;gap:64px} .tag-a{left:0} .tag-b{right:0} }
+@media(max-width:560px){ .hero{padding-top:136px} .float-tag{font-size:.8rem;padding:10px 14px} .dash-card{padding:20px} }
+
+/* ---------- Pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pillar:hover{transform:translateY(-6px);border-color:#B9CFFF;box-shadow:var(--shadow)}
+.pillar::after{content:"";position:absolute;inset:auto -30% -55% auto;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.16),transparent 70%)}
+.pillar .num{font-family:var(--font-m);color:var(--blue);font-weight:600;font-size:.85rem}
+.pillar .ico{width:56px;height:56px;border-radius:18px;background:linear-gradient(140deg,#E2F4FD,#E9E2FF);display:grid;place-items:center;color:var(--blue);margin:20px 0 22px}
+.pillar h3{font-size:1.28rem;margin-bottom:10px}
+.pillar p{color:var(--muted)}
+.manifesto{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-bottom:56px}
+.manifesto h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;margin-top:18px}
+.manifesto h2 em{font-style:normal;color:var(--blue)}
+.manifesto .txt{color:var(--muted);font-size:1.06rem;display:grid;gap:18px}
+.manifesto .txt strong{color:var(--ink)}
+.link-arrow{display:inline-flex;gap:10px;align-items:center;font-weight:800;text-decoration:none;color:var(--blue);min-height:44px}
+.link-arrow:hover{gap:14px}
+.link-arrow{transition:gap .2s}
+@media(max-width:900px){ .pillars{grid-template-columns:1fr} .manifesto,.sec-head{grid-template-columns:1fr} }
+
+/* ---------- Services ---------- */
+.services{background:var(--surface);border-block:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;align-items:stretch}
+.svc-list{display:grid;gap:12px}
+.svc-btn{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;cursor:pointer;font-family:var(--font-b);color:var(--ink);display:flex;gap:18px;align-items:flex-start;transition:.25s;min-height:44px;width:100%}
+.svc-btn .n{font-family:var(--font-m);font-size:.78rem;color:var(--muted);padding-top:5px}
+.svc-btn h3{font-size:1.22rem;margin-bottom:5px}
+.svc-btn p{color:var(--muted);font-size:.95rem}
+.svc-btn .go{margin-left:auto;color:var(--blue);font-size:1.2rem;transition:transform .25s;flex:none}
+.svc-btn:hover{border-color:#B9CFFF;transform:translateX(4px)}
+.svc-btn[aria-selected="true"]{background:linear-gradient(135deg,#EAF3FF,#F0EAFE);color:var(--ink);border-color:#A9C2F5;box-shadow:var(--shadow)}
+.svc-btn[aria-selected="true"] p{color:var(--muted)}
+.svc-btn[aria-selected="true"] .n{color:var(--cyan-ink)}
+.svc-btn[aria-selected="true"] .go{transform:rotate(45deg);color:var(--violet)}
+.svc-panel{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(560px 380px at 110% -10%,rgba(18,189,235,.22),transparent 60%),radial-gradient(520px 380px at -10% 115%,rgba(124,58,237,.16),transparent 60%),linear-gradient(155deg,#F2F8FF,#FFFFFF 65%);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(30px,4vw,48px);display:flex;flex-direction:column}
+.svc-panel .tag{font-family:var(--font-m);font-size:.72rem;letter-spacing:.22em;color:var(--cyan-ink);text-transform:uppercase}
+.svc-panel h3{font-size:clamp(1.7rem,3vw,2.4rem);margin:16px 0 14px}
+.svc-panel>p{color:var(--muted);max-width:52ch}
+.svc-panel div>p{color:var(--muted);max-width:52ch}
+.svc-panel ul{list-style:none;padding:0;margin:28px 0 34px;display:grid;gap:13px}
+.svc-panel li{display:flex;gap:13px;align-items:flex-start;font-weight:600}
+.svc-panel li::before{content:"✓";width:26px;height:26px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(18,185,129,.15);color:var(--mint);font-size:.85rem;font-weight:800}
+.svc-panel .btn{align-self:flex-start;margin-top:auto}
+.fade-swap{animation:swap .45s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:900px){ .svc-grid{grid-template-columns:1fr} }
+
+/* ---------- Process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.step-btn{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 22px;text-align:left;cursor:pointer;font-family:var(--font-b);color:var(--ink);transition:.25s;min-height:44px}
+.step-btn .n{font-family:var(--font-d);font-size:2rem;font-weight:800;color:transparent;-webkit-text-stroke:1.6px #A9BEEB;line-height:1}
+.step-btn h3{font-size:1.08rem;margin:14px 0 6px}
+.step-btn p{color:var(--muted);font-size:.92rem}
+.step-btn:hover{transform:translateY(-4px);border-color:#B9CFFF}
+.step-btn[aria-selected="true"]{border-color:var(--blue);box-shadow:0 20px 44px -22px rgba(11,95,255,.55)}
+.step-btn[aria-selected="true"] .n{color:var(--blue);-webkit-text-stroke:0}
+.progress{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:25%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .6s cubic-bezier(.22,1,.36,1)}
+.step-detail{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.step-detail .big{font-family:var(--font-d);font-size:1.45rem;font-weight:800;flex:1 1 320px}
+.step-detail p{color:var(--muted);flex:1 1 320px}
+@media(max-width:900px){ .steps{grid-template-columns:1fr 1fr} }
+@media(max-width:520px){ .steps{grid-template-columns:1fr} }
+
+/* ---------- Logo lab ---------- */
+.logo-lab{background:radial-gradient(720px 420px at 105% -10%,rgba(18,189,235,.16),transparent 60%),radial-gradient(640px 460px at -10% 115%,rgba(124,58,237,.13),transparent 60%),linear-gradient(170deg,#FFFFFF,#F2F6FF);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:clamp(24px,4vw,44px);padding:clamp(34px,5vw,64px);position:relative;overflow:hidden}
+.logo-lab::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(80,120,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(80,120,220,.08) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 80% 90% at 85% 0%,#000,transparent 70%)}
+.logo-lab>*{position:relative}
+.logo-lab h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;margin:18px 0 16px;max-width:16ch}
+.logo-lab h2 em{font-style:normal;background:linear-gradient(95deg,var(--cyan-ink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-lab .intro{color:var(--muted);max-width:62ch}
+.logo-lab .intro strong{color:var(--ink)}
+.logo-show{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin:44px 0 18px}
+.logo-tile{border-radius:26px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:230px}
+.logo-tile.light{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 44px -30px rgba(30,60,160,.4)}
+.logo-tile.dark{background:linear-gradient(150deg,#EAF4FF,#F1EAFF);border:1px solid var(--line)}
+.logo-tile .cap{font-family:var(--font-m);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.55;margin-top:22px}
+.logo-tile .logo-mark{width:84px;height:84px}
+.logo-tile .logo-word .name{font-size:2.5rem}
+.logo-tile .logo-word .sub{font-size:.72rem}
+.logo-tile.icon-only{align-items:center;text-align:center}
+.logo-tile.icon-only .logo-mark{width:128px;height:128px}
+.logo-variants{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.logo-variants .logo-tile{min-height:170px;padding:28px}
+.logo-variants .logo-mark{width:52px;height:52px}
+.logo-variants .logo-word .name{font-size:1.6rem}
+.logo-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+.logo-actions .btn{min-height:50px}
+.btn-outline-light{background:#fff;color:var(--ink);border-color:#C4D5F5}
+.btn-outline-light:hover{background:var(--surface-2)}
+.palette{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.swatch{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:10px 16px 10px 10px;cursor:pointer;font-family:var(--font-m);font-size:.8rem;min-height:52px;transition:.2s}
+.swatch:hover{background:var(--surface-2);transform:translateY(-2px)}
+.swatch i{width:34px;height:34px;border-radius:11px;flex:none;border:1px solid rgba(10,22,51,.14)}
+.swatch small{display:block;color:var(--muted);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;text-align:left}
+@media(max-width:900px){ .logo-show,.logo-variants{grid-template-columns:1fr} .logo-tile .logo-word .name{font-size:2rem} }
+
+/* ---------- Brief builder ---------- */
+.brief-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.brief-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,42px);box-shadow:var(--shadow)}
+.brief-card h3{font-size:1.15rem;margin:26px 0 14px}
+.brief-card h3:first-child{margin-top:0}
+.brief-card h3 .n{font-family:var(--font-m);color:var(--blue);font-size:.85rem;margin-right:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:12px 20px;font-family:var(--font-b);font-weight:700;font-size:.95rem;cursor:pointer;min-height:48px;transition:.2s}
+.opt:hover{border-color:#A9C2F5;transform:translateY(-2px)}
+.opt[aria-pressed="true"]{background:linear-gradient(120deg,var(--blue),var(--violet));border-color:transparent;color:#fff;box-shadow:0 14px 28px -12px rgba(11,95,255,.7)}
+.brief-card textarea,.brief-card input{width:100%;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:1rem;padding:15px 18px;resize:vertical}
+.brief-card textarea{min-height:96px}
+.brief-card label{display:block;font-weight:800;margin:26px 0 12px}
+.brief-card label .n{font-family:var(--font-m);color:var(--blue);font-size:.85rem;margin-right:10px}
+.preview{position:sticky;top:104px;background:radial-gradient(480px 320px at 110% -10%,rgba(18,189,235,.20),transparent 60%),radial-gradient(460px 340px at -10% 115%,rgba(124,58,237,.15),transparent 60%),linear-gradient(160deg,#F2F8FF,#FFFFFF 70%);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:28px;padding:clamp(26px,4vw,40px)}
+.preview .tag{font-family:var(--font-m);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan-ink)}
+.bubble{background:#E9F8EF;color:#14213F;border:1px solid #CDEBD8;border-radius:20px 20px 20px 6px;padding:22px;margin:22px 0;white-space:pre-wrap;font-size:.98rem;line-height:1.65;box-shadow:0 24px 50px -30px rgba(20,90,60,.45)}
+.preview .row{display:flex;flex-wrap:wrap;gap:12px}
+.preview .note{color:var(--muted);font-size:.88rem;margin-top:16px}
+@media(max-width:900px){ .brief-grid{grid-template-columns:1fr} .preview{position:static} }
+
+/* ---------- FAQ / CTA / Footer ---------- */
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 26px}
+.faq summary{cursor:pointer;font-family:var(--font-d);font-weight:700;font-size:1.05rem;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--blue);transition:transform .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 24px;max-width:68ch}
+.cta{position:relative;overflow:hidden;background:radial-gradient(760px 420px at 105% -20%,rgba(18,189,235,.24),transparent 60%),radial-gradient(640px 460px at -10% 120%,rgba(124,58,237,.18),transparent 60%),linear-gradient(130deg,#EFF6FF,#FFFFFF 55%,#F3EFFF);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:clamp(24px,4vw,44px);padding:clamp(40px,6vw,76px);display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.cta h2{font-size:clamp(2.1rem,4.8vw,3.6rem);font-weight:800;margin:16px 0 18px}
+.cta h2 span{background:linear-gradient(95deg,var(--cyan-ink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta p{color:var(--muted);max-width:48ch}
+.cta .eyebrow{color:var(--cyan-ink)}
+.cta-card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 34px 70px -34px rgba(30,60,160,.5)}
+.cta-card .cap{font-family:var(--font-m);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.cta-card h3{font-size:1.45rem;margin:14px 0 6px}
+.cta-card p{color:var(--muted)}
+.cta-card .phone{display:inline-flex;gap:10px;align-items:center;font-family:var(--font-d);font-weight:800;font-size:1.35rem;color:var(--blue);text-decoration:none;margin:16px 0 6px;min-height:44px}
+.cta-card .btn{width:100%;justify-content:center;margin-top:18px}
+@media(max-width:900px){ .cta{grid-template-columns:1fr} }
+footer{padding:64px 0 40px}
+.foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.foot p{color:var(--muted);max-width:34ch}
+.foot-base{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding-top:26px;color:var(--muted);font-size:.88rem}
+.wa-float{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;width:60px;height:60px;border-radius:20px;background:linear-gradient(140deg,#25D366,#128C4B);display:grid;place-items:center;box-shadow:0 20px 44px -14px rgba(18,140,75,.75);transition:transform .2s}
+.wa-float:hover{transform:translateY(-4px) scale(1.04)}
+.reveal{transform:translateY(18px);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{transform:none;animation:revealIn .7s ease both}
+@keyframes revealIn{from{opacity:.25}to{opacity:1}}
+.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;font-weight:700;padding:15px 24px;border-radius:16px;box-shadow:var(--shadow);z-index:80;transition:transform .4s cubic-bezier(.22,1,.36,1);max-width:calc(100vw - 40px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
 </head>
 <body>
-  <header class="site-header" id="topo">
-    <nav class="nav container" aria-label="Navegação principal">
-      <a class="brand" href="#topo" aria-label="Bovotech Solutions - início">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-name">bovo<span>tech</span><small>solutions</small></span>
-      </a>
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav-links" id="nav-links">
-        <a href="#inicio">Início</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#processo">Como trabalhamos</a>
-        <a href="#contato" class="nav-cta">Vamos conversar <span>↗</span></a>
-      </div>
+
+<!-- ======== LOGO (símbolo reutilizável) ======== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bovoGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--logo-a,#12BDEB)"/>
+      <stop offset=".52" style="stop-color:var(--logo-b,#0B5FFF)"/>
+      <stop offset="1" style="stop-color:var(--logo-c,#7C3AED)"/>
+    </linearGradient>
+    <linearGradient id="bovoArrow" x1="4" y1="98" x2="68" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--logo-b,#0B5FFF)"/>
+      <stop offset="1" style="stop-color:var(--logo-a,#12BDEB)"/>
+    </linearGradient>
+    <mask id="bovoCut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M5 99 52 42" stroke="#000" stroke-width="19" stroke-linecap="round" fill="none"/>
+    </mask>
+    <symbol id="bovo-mark" viewBox="0 0 100 100">
+      <path fill="url(#bovoGrad)" fill-rule="evenodd" mask="url(#bovoCut)" d="M12 8h43c19 0 31 11 31 25 0 10-6 17-14 20 10 3 16 11 16 21 0 13-12 21-30 21H20zM36 23h16c8 0 12 3.5 12 10s-4 10-12 10H36zM36 58h18c9 0 13 4 13 11s-4 11-13 11H36z"/>
+      <path fill="url(#bovoArrow)" d="M7 96 45 50 36 38 67 22 63 55 53 46 19 85 22 93z"/>
+      <g fill="none" stroke="var(--logo-a,#12BDEB)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M42 82 52 72h11"/>
+        <path d="M58 72l8-9"/>
+      </g>
+      <circle cx="66.5" cy="72" r="4" fill="#fff" stroke="var(--logo-a,#12BDEB)" stroke-width="3"/>
+      <circle cx="68" cy="60.5" r="2.6" fill="#fff" stroke="var(--logo-a,#12BDEB)" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="bovo-mark-mono" viewBox="0 0 100 100">
+      <path fill="currentColor" fill-rule="evenodd" mask="url(#bovoCut)" d="M12 8h43c19 0 31 11 31 25 0 10-6 17-14 20 10 3 16 11 16 21 0 13-12 21-30 21H20zM36 23h16c8 0 12 3.5 12 10s-4 10-12 10H36zM36 58h18c9 0 13 4 13 11s-4 11-13 11H36z"/>
+      <path fill="currentColor" d="M7 96 45 50 36 38 67 22 63 55 53 46 19 85 22 93z"/>
+      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M42 82 52 72h11"/><path d="M58 72l8-9"/>
+      </g>
+      <circle cx="66.5" cy="72" r="4" fill="#fff" stroke="currentColor" stroke-width="3"/>
+      <circle cx="68" cy="60.5" r="2.6" fill="#fff" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#inicio" aria-label="BovoTech Solutions — início">
+      <svg class="logo-mark" aria-hidden="true"><use href="#bovo-mark"/></svg>
+      <span class="logo-word"><span class="name">BovoTech</span><span class="sub">Solutions</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#marca">A marca</a>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/5511945180553?text=Ol%C3%A1%2C%20BovoTech!%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Vamos conversar <span class="arr">↗</span></a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero section container" id="inicio">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> DESENVOLVIMENTO DE SOFTWARE E SISTEMAS</div>
-        <h1>Ideias inteligentes.<br><span>Soluções digitais</span><br>que fazem acontecer.</h1>
-        <p class="hero-text">Desenvolvemos softwares e sistemas sob medida para simplificar processos, resolver desafios e preparar sua empresa para o próximo nível.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://wa.me/5511945180553?text=Ol%C3%A1%2C%20Bovotech%20Solutions!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Converse com a gente <span>↗</span></a>
-          <a class="text-link" href="#servicos">Conheça nossas soluções <span>↓</span></a>
-        </div>
-        <div class="hero-note"><span class="note-line"></span><span>Tecnologia pensada para pessoas e negócios.</span></div>
+<main>
+<!-- ======== HERO ======== -->
+<section class="hero" id="inicio">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Desenvolvimento de software e sistemas</p>
+      <h1>Ideias inteligentes.<br><span class="grad">Sistemas que fazem acontecer.</span></h1>
+      <p class="sub">Desenvolvemos softwares e sistemas sob medida para simplificar processos, resolver desafios e preparar sua empresa para o próximo nível — sem complicação, sem retrabalho.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/5511945180553?text=Ol%C3%A1%2C%20BovoTech!%20Tenho%20uma%20ideia%20e%20quero%20tirar%20do%20papel." target="_blank" rel="noopener">Converse com a gente <span class="arr">↗</span></a>
+        <a class="btn btn-ghost" href="#servicos">Conheça nossas soluções ↓</a>
       </div>
-      <div class="hero-visual" aria-label="Ilustração abstrata de tecnologia">
-        <div class="visual-glow"></div>
-        <div class="visual-card card-back"><div class="mini-top"><i></i><i></i><i></i></div><div class="code-lines"><b></b><b></b><b></b><b></b><b></b></div></div>
-        <div class="visual-card card-front">
-          <div class="dashboard-head"><span class="dashboard-icon">B</span><div><strong>Seu próximo projeto</strong><small>Uma ideia em evolução</small></div><span class="status-dot"></span></div>
-          <div class="dashboard-chart"><div class="chart-label"><span>Processos mais simples</span><strong>+<span class="counter" data-target="100">0</span>%</strong></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="dashboard-bottom"><span><i></i> Tecnologia sob medida</span><span>● ● ●</span></div>
-        </div>
-        <div class="floating-chip chip-one"><span>⌘</span> Código com propósito</div>
-        <div class="floating-chip chip-two"><span>✳</span> Ideias em movimento</div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="hero-points">
+        <span><i></i>100% sob medida</span>
+        <span><i></i>Clareza em cada etapa</span>
+        <span><i></i>Tecnologia pensada para pessoas</span>
       </div>
-      <div class="hero-bottom"><span>01 / 04</span><span class="hero-bottom-line"></span><span>INOVAÇÃO COM PROPÓSITO</span></div>
-    </section>
-
-    <section class="trust-strip">
-      <div class="container trust-inner"><span>DO DESAFIO À SOLUÇÃO</span><p>Entendemos sua necessidade. Criamos a tecnologia certa.</p><span class="trust-symbol">✳</span></div>
-    </section>
-
-    <section class="section about-section container" id="sobre">
-      <div class="section-kicker">01 — QUEM SOMOS</div>
-      <div class="about-grid">
-        <h2>Tecnologia boa é aquela que <span>resolve de verdade.</span></h2>
-        <div class="about-copy"><p>A Bovotech Solutions nasceu com o propósito de transformar necessidades reais em soluções digitais eficientes. Unimos pensamento lógico, criatividade e tecnologia para desenvolver sistemas que fazem sentido para cada negócio.</p><p>Mais do que escrever código, buscamos compreender o desafio por trás de cada projeto e construir ferramentas que gerem valor no dia a dia.</p><a class="inline-link" href="#contato">Conte sua ideia para nós <span>↗</span></a></div>
-      </div>
-      <div class="values-grid">
-        <article class="value-card"><span class="value-number">01</span><div class="value-icon">◎</div><h3>Feito para sua realidade</h3><p>Soluções alinhadas aos objetivos e à rotina do seu negócio.</p></article>
-        <article class="value-card"><span class="value-number">02</span><div class="value-icon">⌘</div><h3>Clareza em cada etapa</h3><p>Comunicação transparente e evolução acompanhada de perto.</p></article>
-        <article class="value-card"><span class="value-number">03</span><div class="value-icon">↗</div><h3>Foco em resultados</h3><p>Tecnologia aplicada para simplificar tarefas e abrir possibilidades.</p></article>
-      </div>
-    </section>
-
-    <section class="services-section section" id="servicos">
-      <div class="container">
-        <div class="section-kicker">02 — O QUE FAZEMOS</div>
-        <div class="section-heading-row"><h2>Soluções digitais<br><span>para avançar.</span></h2><p>Cada empresa tem seus próprios desafios. Por isso, desenvolvemos soluções flexíveis, funcionais e pensadas para o seu contexto.</p></div>
-        <div class="services-grid">
-          <article class="service-card service-featured"><div class="service-top"><span class="service-icon">{ }</span><span class="service-index">01 / SOFTWARE</span></div><h3>Desenvolvimento de sistemas</h3><p>Aplicações personalizadas para organizar operações, automatizar rotinas e apoiar decisões.</p><a href="#contato" aria-label="Fale sobre desenvolvimento de sistemas">↗</a></article>
-          <article class="service-card"><div class="service-top"><span class="service-icon">▤</span><span class="service-index">02 / WEB</span></div><h3>Aplicações web</h3><p>Sistemas acessíveis pelo navegador, com interfaces intuitivas e foco na experiência de uso.</p><a href="#contato" aria-label="Fale sobre aplicações web">↗</a></article>
-          <article class="service-card"><div class="service-top"><span class="service-icon">⌁</span><span class="service-index">03 / INTEGRAÇÃO</span></div><h3>APIs e integrações</h3><p>Conectamos plataformas e serviços para facilitar a troca de informações e reduzir retrabalho.</p><a href="#contato" aria-label="Fale sobre APIs e integrações">↗</a></article>
-          <article class="service-card"><div class="service-top"><span class="service-icon">⚙</span><span class="service-index">04 / EVOLUÇÃO</span></div><h3>Manutenção e melhorias</h3><p>Aprimoramento contínuo, correções e novas funcionalidades para acompanhar seu crescimento.</p><a href="#contato" aria-label="Fale sobre manutenção e melhorias">↗</a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section section container" id="processo">
-      <div class="section-kicker">03 — NOSSO PROCESSO</div>
-      <div class="section-heading-row"><h2>Do primeiro papo<br><span>à entrega.</span></h2><p>Um processo colaborativo, com etapas claras para tirar sua ideia do papel e transformá-la em uma solução real.</p></div>
-      <div class="process-list">
-        <article class="process-item"><span class="process-no">01</span><div><h3>Entendimento</h3><p>Conversamos sobre seus objetivos, necessidades e desafios.</p></div><span class="process-arrow">↗</span></article>
-        <article class="process-item"><span class="process-no">02</span><div><h3>Planejamento</h3><p>Definimos escopo, prioridades e o caminho mais adequado.</p></div><span class="process-arrow">↗</span></article>
-        <article class="process-item"><span class="process-no">03</span><div><h3>Desenvolvimento</h3><p>Construímos e validamos a solução com atenção aos detalhes.</p></div><span class="process-arrow">↗</span></article>
-        <article class="process-item"><span class="process-no">04</span><div><h3>Entrega e evolução</h3><p>Colocamos a solução em funcionamento e planejamos os próximos passos.</p></div><span class="process-arrow">↗</span></article>
-      </div>
-    </section>
-
-    <section class="contact-section section" id="contato">
-      <div class="container contact-wrap">
-        <div class="section-kicker">04 — FALE COM A GENTE</div>
-        <div class="contact-grid">
-          <div><h2>Seu próximo projeto começa com uma <span>conversa.</span></h2><p>Tem uma ideia, um processo para melhorar ou um desafio para resolver? Vamos conversar sobre como a tecnologia pode ajudar.</p><a class="button button-white" href="https://wa.me/5511945180553?text=Ol%C3%A1%2C%20Bovotech%20Solutions!%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Chamar no WhatsApp <span>↗</span></a></div>
-          <div class="contact-card"><span class="contact-card-label">CONTATO DIRETO</span><div class="whatsapp-icon">◔</div><h3>Vamos falar sobre sua ideia?</h3><p>Atendimento pelo WhatsApp</p><a href="https://wa.me/5511945180553" target="_blank" rel="noopener">(11) 94518-0553 <span>↗</span></a><div class="contact-card-line"></div><small>Bovotech Solutions · Desenvolvimento de software e sistemas</small></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-main">
-      <a class="brand footer-brand" href="#topo"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">bovo<span>tech</span><small>solutions</small></span></a>
-      <p>Tecnologia que transforma ideias<br>em possibilidades.</p>
-      <a class="back-top" href="#topo">Voltar ao topo ↑</a>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Bovotech Solutions. Todos os direitos reservados.</span><span>Feito com propósito. <b>●</b></span></div>
-  </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/5511945180553?text=Ol%C3%A1%2C%20Bovotech%20Solutions!" target="_blank" rel="noopener" aria-label="Fale com a Bovotech Solutions pelo WhatsApp">◔</a>
-  <script src="script.js"></script>
+    <div class="dash" aria-label="Prévia interativa de um painel BovoTech">
+      <div class="float-tag tag-a" aria-hidden="true"><span class="dot">{ }</span>Código com propósito</div>
+      <div class="dash-card">
+        <div class="dash-top">
+          <div class="dash-id">
+            <svg class="logo-mark" aria-hidden="true"><use href="#bovo-mark"/></svg>
+            <div><strong>Seu próximo projeto</strong><small>Uma ideia em evolução</small></div>
+          </div>
+          <span class="live"><i></i>AO VIVO</span>
+        </div>
+        <div class="dash-tabs" role="tablist" aria-label="Tipo de solução">
+          <button role="tab" aria-selected="true" data-dash="sistema">Sistema</button>
+          <button role="tab" aria-selected="false" data-dash="web">Web</button>
+          <button role="tab" aria-selected="false" data-dash="api">API</button>
+        </div>
+        <div class="dash-metric"><small id="dashLabel">Processos mais simples</small><strong id="dashValue">+100%</strong></div>
+        <div class="bars" id="dashBars" aria-hidden="true"></div>
+        <div class="dash-rows" id="dashRows"></div>
+      </div>
+      <div class="float-tag tag-b" aria-hidden="true"><span class="dot">✦</span>Ideias em movimento</div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</section>
+
+<!-- ======== SOBRE ======== -->
+<section class="section" id="sobre">
+  <div class="wrap">
+    <div class="manifesto reveal">
+      <div>
+        <p class="eyebrow">01 — Quem somos</p>
+        <h2>Tecnologia boa é aquela que <em>resolve de verdade.</em></h2>
+      </div>
+      <div class="txt">
+        <p>A <strong>BovoTech Solutions</strong> nasceu com o propósito de transformar necessidades reais em soluções digitais eficientes. Unimos pensamento lógico, criatividade e tecnologia para desenvolver sistemas que fazem sentido para cada negócio.</p>
+        <p>Mais do que escrever código, buscamos compreender o desafio por trás de cada projeto e construir ferramentas que gerem valor no dia a dia.</p>
+        <a class="link-arrow" href="#briefing">Conte sua ideia para nós <span>↗</span></a>
+      </div>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal">
+        <span class="num">/ 01</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div>
+        <h3>Feito para sua realidade</h3>
+        <p>Soluções alinhadas aos objetivos e à rotina do seu negócio — nada de sistema genérico forçado.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="num">/ 02</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v4M16 3v4M8 17v4M16 17v4M3 8h4M3 16h4M17 8h4M17 16h4"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg></div>
+        <h3>Clareza em cada etapa</h3>
+        <p>Comunicação transparente e evolução acompanhada de perto, do primeiro papo à entrega.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="num">/ 03</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4M9 4h11v11"/></svg></div>
+        <h3>Foco em resultados</h3>
+        <p>Tecnologia aplicada para simplificar tarefas, reduzir retrabalho e abrir possibilidades.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SERVIÇOS ======== -->
+<section class="section services" id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">02 — O que fazemos</p>
+        <h2>Soluções digitais <em>para avançar.</em></h2>
+      </div>
+      <p class="lead">Cada empresa tem seus próprios desafios. Por isso, desenvolvemos soluções flexíveis, funcionais e pensadas para o seu contexto. Toque em um serviço para ver os detalhes.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-list" role="tablist" aria-label="Serviços" id="svcList"></div>
+      <article class="svc-panel" id="svcPanel" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PROCESSO ======== -->
+<section class="section" id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">03 — Nosso processo</p>
+        <h2>Do primeiro papo <em>à entrega.</em></h2>
+      </div>
+      <p class="lead">Um processo colaborativo, com etapas claras para tirar sua ideia do papel e transformá-la em uma solução real. Explore cada etapa:</p>
+    </div>
+    <div class="steps" role="tablist" aria-label="Etapas do processo" id="stepList"></div>
+    <div class="progress" aria-hidden="true"><i id="stepProgress"></i></div>
+    <div class="step-detail" id="stepDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ======== MARCA / LOGO ======== -->
+<section class="section" id="marca" style="padding-top:0">
+  <div class="wrap">
+    <div class="logo-lab reveal">
+      <p class="eyebrow">Nossa marca</p>
+      <h2>A logo da BovoTech, <em>agora no site.</em></h2>
+      <p class="intro">O símbolo é um <strong>“B” geométrico</strong> em gradiente de ciano para violeta, com uma <strong>seta subindo por dentro</strong> — crescimento — e um <strong>detalhe de circuito</strong> no arco inferior — tecnologia. Ao lado, <strong>BovoTech</strong> em azul-marinho e <strong>SOLUTIONS</strong> espaçado em ciano, na versão para fundo claro.</p>
+
+      <div class="logo-show">
+        <div class="logo-tile light">
+          <a class="logo" href="#inicio" aria-label="BovoTech Solutions">
+            <svg class="logo-mark" aria-hidden="true"><use href="#bovo-mark"/></svg>
+            <span class="logo-word"><span class="name">BovoTech</span><span class="sub">Solutions</span></span>
+          </a>
+          <span class="cap">Versão principal · fundo claro</span>
+        </div>
+        <div class="logo-tile dark icon-only">
+          <svg class="logo-mark" aria-hidden="true"><use href="#bovo-mark"/></svg>
+          <span class="cap">Símbolo · avatar e favicon</span>
+        </div>
+      </div>
+
+      <div class="logo-variants">
+        <div class="logo-tile dark">
+          <a class="logo" href="#inicio" aria-label="BovoTech Solutions">
+            <svg class="logo-mark" aria-hidden="true"><use href="#bovo-mark"/></svg>
+            <span class="logo-word"><span class="name">BovoTech</span><span class="sub">Solutions</span></span>
+          </a>
+          <span class="cap">Versão · fundo azul claro</span>
+        </div>
+        <div class="logo-tile light">
+          <a class="logo" href="#inicio" aria-label="BovoTech Solutions">
+            <svg class="logo-mark" style="color:#0A1633;filter:none" aria-hidden="true"><use href="#bovo-mark-mono"/></svg>
+            <span class="logo-word"><span class="name">BovoTech</span><span class="sub" style="color:#0A1633">Solutions</span></span>
+          </a>
+          <span class="cap">Versão monocromática</span>
+        </div>
+        <div class="logo-tile" style="background:linear-gradient(140deg,#E4F6FD,#EFE9FF);border:1px solid var(--line)">
+          <a class="logo" href="#inicio" aria-label="BovoTech Solutions">
+            <svg class="logo-mark" aria-hidden="true"><use href="#bovo-mark"/></svg>
+            <span class="logo-word"><span class="name">BovoTech</span><span class="sub">Solutions</span></span>
+          </a>
+          <span class="cap">Versão · gradiente da marca</span>
+        </div>
+      </div>
+
+      <div class="logo-actions">
+        <button class="btn btn-primary" id="dlSvg" type="button">Baixar logo em SVG ↓</button>
+        <button class="btn btn-outline-light" id="dlPng" type="button">Baixar símbolo em PNG ↓</button>
+        <button class="btn btn-outline-light" id="dlSvgDark" type="button">SVG monocromático ↓</button>
+      </div>
+
+      <div class="palette" aria-label="Cores da marca — toque para copiar">
+        <button class="swatch" type="button" data-hex="#12BDEB"><i style="background:#12BDEB"></i><span><small>Ciano Bovo</small>#12BDEB</span></button>
+        <button class="swatch" type="button" data-hex="#0B5FFF"><i style="background:#0B5FFF"></i><span><small>Azul Bovo</small>#0B5FFF</span></button>
+        <button class="swatch" type="button" data-hex="#7C3AED"><i style="background:#7C3AED"></i><span><small>Violeta Bovo</small>#7C3AED</span></button>
+        <button class="swatch" type="button" data-hex="#0A1633"><i style="background:#0A1633"></i><span><small>Marinho do nome</small>#0A1633</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== BRIEFING ======== -->
+<section class="section" id="briefing" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">04 — Comece agora</p>
+        <h2>Monte seu briefing <em>em 30 segundos.</em></h2>
+      </div>
+      <p class="lead">Responda três toques e a gente já recebe sua ideia organizada no WhatsApp. Sem formulário chato, sem compromisso.</p>
+    </div>
+    <div class="brief-grid">
+      <div class="brief-card">
+        <h3><span class="n">01</span>O que você precisa?</h3>
+        <div class="opts" data-group="tipo">
+          <button class="opt" type="button" aria-pressed="true">Um sistema sob medida</button>
+          <button class="opt" type="button" aria-pressed="false">Uma aplicação web</button>
+          <button class="opt" type="button" aria-pressed="false">Integrar ferramentas (API)</button>
+          <button class="opt" type="button" aria-pressed="false">Melhorar o que já tenho</button>
+          <button class="opt" type="button" aria-pressed="false">Ainda não sei, preciso de ajuda</button>
+        </div>
+        <h3><span class="n">02</span>Qual é o maior objetivo?</h3>
+        <div class="opts" data-group="objetivo">
+          <button class="opt" type="button" aria-pressed="true">Automatizar tarefas repetitivas</button>
+          <button class="opt" type="button" aria-pressed="false">Organizar a operação</button>
+          <button class="opt" type="button" aria-pressed="false">Vender / atender online</button>
+          <button class="opt" type="button" aria-pressed="false">Parar de usar planilhas</button>
+        </div>
+        <h3><span class="n">03</span>Para quando?</h3>
+        <div class="opts" data-group="prazo">
+          <button class="opt" type="button" aria-pressed="false">O quanto antes</button>
+          <button class="opt" type="button" aria-pressed="true">Nos próximos meses</button>
+          <button class="opt" type="button" aria-pressed="false">Só pesquisando por enquanto</button>
+        </div>
+        <label for="briefName"><span class="n">04</span>Seu nome (opcional)</label>
+        <input id="briefName" type="text" placeholder="Como podemos te chamar?" autocomplete="name">
+        <label for="briefIdea"><span class="n">05</span>Conte a ideia em uma frase (opcional)</label>
+        <textarea id="briefIdea" placeholder="Ex.: preciso controlar pedidos e estoque sem depender de planilha…"></textarea>
+      </div>
+      <aside class="preview" aria-live="polite">
+        <span class="tag">Prévia da mensagem</span>
+        <div class="bubble" id="briefPreview"></div>
+        <div class="row">
+          <a class="btn btn-primary" id="briefSend" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp <span class="arr">↗</span></a>
+          <button class="btn btn-outline-light" id="briefCopy" type="button">Copiar mensagem</button>
+        </div>
+        <p class="note">Você revisa tudo no WhatsApp antes de enviar. Nada é enviado automaticamente.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FAQ ======== -->
+<section class="section" style="padding-top:0" id="duvidas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2>Antes do <em>primeiro papo.</em></h2>
+      </div>
+      <p class="lead">O que quase todo mundo pergunta antes de começar um projeto com a gente.</p>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Não sei exatamente o que preciso. Vocês ajudam?</summary>
+        <p>Sim — essa é justamente a primeira etapa do nosso processo. A gente conversa sobre seus objetivos e desafios, e só depois define escopo, prioridades e o caminho mais adequado. Você não precisa chegar com a solução pronta.</p>
+      </details>
+      <details>
+        <summary>Já tenho um sistema. Dá para melhorar em vez de refazer?</summary>
+        <p>Dá. Trabalhamos com manutenção e melhorias contínuas: correções, novas funcionalidades e integrações para o seu sistema atual acompanhar o crescimento da empresa, sem jogar fora o que já funciona.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo leva um projeto?</summary>
+        <p>Depende do escopo — e é por isso que o planejamento vem antes do desenvolvimento. Depois de entender sua necessidade, definimos prioridades e você acompanha a evolução de perto, com clareza em cada etapa.</p>
+      </details>
+      <details>
+        <summary>Como começamos?</summary>
+        <p>Com uma conversa. Chame no WhatsApp <strong>(11) 94518-0553</strong> ou monte o briefing aqui na página: sua ideia já chega organizada e a gente responde com os próximos passos.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CTA FINAL ======== -->
+<section style="padding-bottom:clamp(72px,10vw,110px)" id="contato">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <p class="eyebrow">05 — Fale com a gente</p>
+        <h2>Seu próximo projeto começa com uma <span>conversa.</span></h2>
+        <p>Tem uma ideia, um processo para melhorar ou um desafio para resolver? Vamos conversar sobre como a tecnologia pode ajudar.</p>
+      </div>
+      <div class="cta-card">
+        <span class="cap">Contato direto</span>
+        <h3>Vamos falar sobre sua ideia?</h3>
+        <p>Atendimento pelo WhatsApp</p>
+        <a class="phone" href="https://wa.me/5511945180553?text=Ol%C3%A1%2C%20BovoTech!%20Quero%20falar%20sobre%20minha%20ideia." target="_blank" rel="noopener">(11) 94518-0553 <span>↗</span></a>
+        <a class="btn btn-primary" href="#briefing">Montar meu briefing <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#inicio" aria-label="BovoTech Solutions — voltar ao início">
+        <svg class="logo-mark" aria-hidden="true"><use href="#bovo-mark"/></svg>
+        <span class="logo-word"><span class="name">BovoTech</span><span class="sub">Solutions</span></span>
+      </a>
+      <p>Tecnologia que transforma ideias em possibilidades.</p>
+      <a class="link-arrow" href="#inicio">Voltar ao topo ↑</a>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 BovoTech Solutions. Todos os direitos reservados.</span>
+      <span>Feito com propósito <span style="color:var(--violet)">●</span></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511945180553?text=Ol%C3%A1%2C%20BovoTech!" target="_blank" rel="noopener" aria-label="Chamar a BovoTech no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.7-.81-.22-.08-.39-.12-.55.13-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var WA = "https://wa.me/5511945180553?text=";
+function waLink(msg){ return WA + encodeURIComponent(msg); }
+var toastEl = document.getElementById("toast"), toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+}
+
+/* Nav */
+var nav = document.getElementById("nav");
+function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 40); }
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+var menuBtn = document.getElementById("menuBtn"), navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", function(){
+  var open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.textContent = open ? "✕" : "☰";
+});
+navLinks.addEventListener("click", function(e){
+  if(e.target.closest("a")){ navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.textContent="☰"; }
+});
+
+/* Marquee */
+var words = ["Sistemas sob medida","Aplicações web","APIs e integrações","Automação de processos","Manutenção e evolução","Código com propósito","Ideias em movimento"];
+var track = document.getElementById("marquee");
+var seq = words.map(function(w){ return "<span>"+w+"</span>"; }).join("");
+track.innerHTML = seq + seq;
+
+/* Dashboard interativo */
+var dashData = {
+  sistema:{ label:"Processos mais simples", value:"+100%", bars:[34,52,68,92,44,74,100,80,58,96],
+    rows:[["Operação organizada","sem planilhas","NO AR",""],["Rotinas automatizadas","menos retrabalho","ATIVO","blue"],["Decisões com dados","em tempo real","OK",""]] },
+  web:{ label:"Acesso de qualquer lugar", value:"24/7", bars:[46,60,50,78,66,90,72,100,84,94],
+    rows:[["Interface intuitiva","foco em quem usa","NO AR",""],["Responsivo","celular e computador","ATIVO","blue"],["Experiência fluida","sem fricção","OK",""]] },
+  api:{ label:"Ferramentas conectadas", value:"1 fluxo", bars:[58,44,82,64,96,70,88,54,100,76],
+    rows:[["Plataformas integradas","troca automática","NO AR",""],["Menos digitação","dados fluindo","ATIVO","blue"],["Escala sem dor","pronto p/ crescer","OK",""]] }
+};
+var barsEl = document.getElementById("dashBars");
+function renderDash(key){
+  var d = dashData[key];
+  document.getElementById("dashLabel").textContent = d.label;
+  document.getElementById("dashValue").textContent = d.value;
+  barsEl.innerHTML = d.bars.map(function(h,i){
+    return '<i class="'+(i%3===2?"hot":"")+'" style="height:6%"></i>';
+  }).join("");
+  requestAnimationFrame(function(){
+    Array.prototype.forEach.call(barsEl.children, function(bar,i){
+      setTimeout(function(){ bar.style.height = d.bars[i]+"%"; }, i*45);
+    });
+  });
+  document.getElementById("dashRows").innerHTML = d.rows.map(function(r){
+    return '<div class="dash-row"><div><b>'+r[0]+'</b> <span>· '+r[1]+'</span></div><span class="chip '+r[3]+'">'+r[2]+'</span></div>';
+  }).join("");
+}
+document.querySelectorAll("[data-dash]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-dash]").forEach(function(b){ b.setAttribute("aria-selected","false"); });
+    btn.setAttribute("aria-selected","true");
+    renderDash(btn.getAttribute("data-dash"));
+  });
+});
+renderDash("sistema");
+
+/* Serviços */
+var services = [
+  { tag:"01 / Software", title:"Desenvolvimento de sistemas",
+    short:"Aplicações personalizadas para organizar operações, automatizar rotinas e apoiar decisões.",
+    long:"Um sistema desenhado para a sua operação — não o contrário. Organizamos processos, automatizamos o repetitivo e colocamos a informação certa na frente de quem decide.",
+    items:["Fluxos sob medida para a sua rotina","Automação de tarefas repetitivas","Relatórios e visão clara da operação","Base pronta para crescer com a empresa"],
+    wa:"Olá, BovoTech! Quero desenvolver um sistema sob medida para minha empresa." },
+  { tag:"02 / Web", title:"Aplicações web",
+    short:"Sistemas acessíveis pelo navegador, com interfaces intuitivas e foco na experiência de uso.",
+    long:"Sua ferramenta acessível de qualquer lugar, direto do navegador — com interface intuitiva para a equipe usar sem treinamento infinito e sem instalar nada.",
+    items:["Acesso pelo navegador, em qualquer dispositivo","Interfaces intuitivas e rápidas","Experiência pensada para quem usa todo dia","Atualizações sem parar a operação"],
+    wa:"Olá, BovoTech! Quero uma aplicação web para meu negócio." },
+  { tag:"03 / Integração", title:"APIs e integrações",
+    short:"Conectamos plataformas e serviços para facilitar a troca de informações e reduzir retrabalho.",
+    long:"Suas ferramentas conversando entre si: dados fluindo automaticamente entre plataformas, sem digitação duplicada e sem informação perdida no caminho.",
+    items:["Conexão entre plataformas e serviços","Fim da digitação duplicada","Dados consistentes em todos os lugares","Menos retrabalho, mais tempo útil"],
+    wa:"Olá, BovoTech! Preciso integrar minhas ferramentas via API." },
+  { tag:"04 / Evolução", title:"Manutenção e melhorias",
+    short:"Aprimoramento contínuo, correções e novas funcionalidades para acompanhar seu crescimento.",
+    long:"Software bom evolui junto com a empresa. Cuidamos de correções, aprimoramentos e novas funcionalidades para o seu sistema nunca ficar para trás.",
+    items:["Correções e aprimoramento contínuo","Novas funcionalidades sob demanda","Evolução acompanhada de perto","Seu sistema sempre atual"],
+    wa:"Olá, BovoTech! Tenho um sistema e quero manutenção e melhorias." }
+];
+var svcList = document.getElementById("svcList"), svcPanel = document.getElementById("svcPanel");
+svcList.innerHTML = services.map(function(s,i){
+  return '<button class="svc-btn" role="tab" aria-selected="'+(i===0)+'" data-svc="'+i+'">'
+    + '<span class="n">0'+(i+1)+'</span><span><h3>'+s.title+'</h3><p>'+s.short+'</p></span>'
+    + '<span class="go">↗</span></button>';
+}).join("");
+function renderService(i){
+  var s = services[i];
+  svcPanel.innerHTML = '<div class="fade-swap" style="display:flex;flex-direction:column;flex:1">'
+    + '<span class="tag">'+s.tag+'</span><h3>'+s.title+'</h3><p>'+s.long+'</p>'
+    + '<ul>'+ s.items.map(function(it){ return "<li>"+it+"</li>"; }).join("") +'</ul>'
+    + '<a class="btn btn-primary" href="'+waLink(s.wa)+'" target="_blank" rel="noopener">Pedir este serviço <span class="arr">↗</span></a></div>';
+}
+svcList.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-svc]"); if(!btn) return;
+  svcList.querySelectorAll("[data-svc]").forEach(function(b){ b.setAttribute("aria-selected","false"); });
+  btn.setAttribute("aria-selected","true");
+  renderService(+btn.getAttribute("data-svc"));
+});
+renderService(0);
+
+/* Processo */
+var steps = [
+  { title:"Entendimento", short:"Conversamos sobre seus objetivos, necessidades e desafios.",
+    big:"Primeiro, a gente escuta.", detail:"Nada de empurrar tecnologia pronta. Entendemos sua rotina, onde dói e o que sucesso significa para você — é daí que nasce a solução certa." },
+  { title:"Planejamento", short:"Definimos escopo, prioridades e o caminho mais adequado.",
+    big:"Escopo claro, sem surpresa.", detail:"Você sabe o que será construído, em que ordem e por quê. Prioridades definidas juntos, caminho transparente do início ao fim." },
+  { title:"Desenvolvimento", short:"Construímos e validamos a solução com atenção aos detalhes.",
+    big:"Construção com validação.", detail:"Desenvolvemos acompanhando de perto e validando com você ao longo do caminho — ajustes cedo custam pouco e melhoram tudo." },
+  { title:"Entrega e evolução", short:"Colocamos a solução em funcionamento e planejamos os próximos passos.",
+    big:"No ar — e evoluindo.", detail:"A solução entra em funcionamento e já planejamos os próximos passos: melhorias, novas funcionalidades e crescimento contínuo." }
+];
+var stepList = document.getElementById("stepList"), stepDetail = document.getElementById("stepDetail");
+stepList.innerHTML = steps.map(function(s,i){
+  return '<button class="step-btn" role="tab" aria-selected="'+(i===0)+'" data-step="'+i+'">'
+    + '<span class="n">0'+(i+1)+'</span><h3>'+s.title+'</h3><p>'+s.short+'</p></button>';
+}).join("");
+function renderStep(i){
+  var s = steps[i];
+  document.getElementById("stepProgress").style.width = ((i+1)/steps.length*100)+"%";
+  stepDetail.innerHTML = '<div class="big fade-swap">'+s.big+'</div><p class="fade-swap">'+s.detail+'</p>'
+    + '<a class="link-arrow" href="#briefing">Começar pela etapa 1 <span>↗</span></a>';
+}
+stepList.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-step]"); if(!btn) return;
+  stepList.querySelectorAll("[data-step]").forEach(function(b){ b.setAttribute("aria-selected","false"); });
+  btn.setAttribute("aria-selected","true");
+  renderStep(+btn.getAttribute("data-step"));
+});
+renderStep(0);
+
+/* Briefing */
+var brief = { tipo:"Um sistema sob medida", objetivo:"Automatizar tarefas repetitivas", prazo:"Nos próximos meses" };
+function briefMessage(){
+  var name = document.getElementById("briefName").value.trim();
+  var idea = document.getElementById("briefIdea").value.trim();
+  var lines = ["Olá, BovoTech!" + (name ? " Aqui é " + name + "." : ""), ""];
+  lines.push("• Preciso de: " + brief.tipo.toLowerCase());
+  lines.push("• Meu maior objetivo: " + brief.objetivo.toLowerCase());
+  lines.push("• Prazo: " + brief.prazo.toLowerCase());
+  if(idea) lines.push("• Minha ideia: " + idea);
+  lines.push("", "Podemos conversar sobre os próximos passos?");
+  return lines.join("\n");
+}
+function renderBrief(){
+  var msg = briefMessage();
+  document.getElementById("briefPreview").textContent = msg;
+  document.getElementById("briefSend").href = waLink(msg);
+}
+document.querySelectorAll(".opts").forEach(function(group){
+  group.addEventListener("click", function(e){
+    var btn = e.target.closest(".opt"); if(!btn) return;
+    group.querySelectorAll(".opt").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    brief[group.getAttribute("data-group")] = btn.textContent.trim();
+    renderBrief();
+  });
+});
+document.getElementById("briefName").addEventListener("input", renderBrief);
+document.getElementById("briefIdea").addEventListener("input", renderBrief);
+document.getElementById("briefCopy").addEventListener("click", function(){
+  var msg = briefMessage();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(function(){ toast("Mensagem copiada! É só colar onde quiser."); },
+      function(){ toast("Não consegui copiar — selecione o texto da prévia."); });
+  } else { toast("Selecione o texto da prévia para copiar."); }
+});
+renderBrief();
+
+/* Download da logo */
+var B_PATH = "M12 8h43c19 0 31 11 31 25 0 10-6 17-14 20 10 3 16 11 16 21 0 13-12 21-30 21H20zM36 23h16c8 0 12 3.5 12 10s-4 10-12 10H36zM36 58h18c9 0 13 4 13 11s-4 11-13 11H36z";
+var ARROW_PATH = "M7 96 45 50 36 38 67 22 63 55 53 46 19 85 22 93z";
+function symbolInner(mono){
+  var a = mono ? "#0A1633" : "#12BDEB", b = mono ? "#0A1633" : "#0B5FFF", c = mono ? "#0A1633" : "#7C3AED";
+  return '<defs><linearGradient id="g" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">'
+    + '<stop offset="0" stop-color="'+a+'"/><stop offset=".52" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>'
+    + '<linearGradient id="ga" x1="4" y1="98" x2="68" y2="20" gradientUnits="userSpaceOnUse">'
+    + '<stop offset="0" stop-color="'+b+'"/><stop offset="1" stop-color="'+a+'"/></linearGradient>'
+    + '<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">'
+    + '<rect width="100" height="100" fill="#fff"/><path d="M5 99 52 42" stroke="#000" stroke-width="19" stroke-linecap="round" fill="none"/></mask></defs>'
+    + '<path fill="url(#g)" fill-rule="evenodd" mask="url(#cut)" d="'+B_PATH+'"/>'
+    + '<path fill="url(#ga)" d="'+ARROW_PATH+'"/>'
+    + '<g fill="none" stroke="'+a+'" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M42 82 52 72h11"/><path d="M58 72l8-9"/></g>'
+    + '<circle cx="66.5" cy="72" r="4" fill="#fff" stroke="'+a+'" stroke-width="3"/>'
+    + '<circle cx="68" cy="60.5" r="2.6" fill="#fff" stroke="'+a+'" stroke-width="2.4"/>';
+}
+function logoSVG(mono){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="1280" height="320">'
+    + '<g transform="translate(14,14) scale(1.32)">' + symbolInner(mono) + '</g>'
+    + '<text x="172" y="88" font-family="Sora, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1" fill="#0A1633">BovoTech</text>'
+    + '<text x="176" y="126" font-family="Manrope, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="15" fill="'+(mono ? "#0A1633" : "#0284C7")+'">SOLUTIONS</text>'
+    + '</svg>';
+}
+function symbolSVG(){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">'
+    + symbolInner(false) + '</svg>';
+}
+function download(blob, filename){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+document.getElementById("dlSvg").addEventListener("click", function(){
+  download(new Blob([logoSVG(false)], {type:"image/svg+xml"}), "bovotech-logo.svg");
+  toast("Logo em SVG baixada — vetor, escala sem perder qualidade.");
+});
+document.getElementById("dlSvgDark").addEventListener("click", function(){
+  download(new Blob([logoSVG(true)], {type:"image/svg+xml"}), "bovotech-logo-monocromatica.svg");
+  toast("Versão monocromática baixada.");
+});
+document.getElementById("dlPng").addEventListener("click", function(){
+  var img = new Image();
+  img.onload = function(){
+    var c = document.createElement("canvas"); c.width = 1024; c.height = 1024;
+    c.getContext("2d").drawImage(img, 0, 0, 1024, 1024);
+    c.toBlob(function(blob){
+      if(blob){ download(blob, "bovotech-simbolo.png"); toast("Símbolo em PNG (1024×1024) baixado."); }
+      else toast("Não consegui gerar o PNG neste navegador.");
+    }, "image/png");
+  };
+  img.onerror = function(){ toast("Não consegui gerar o PNG neste navegador."); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(symbolSVG());
+});
+
+/* Paleta: copiar hex */
+document.querySelectorAll(".swatch").forEach(function(sw){
+  sw.addEventListener("click", function(){
+    var hex = sw.getAttribute("data-hex");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(hex).then(function(){ toast(hex + " copiado para a área de transferência."); },
+        function(){ toast("Cor da marca: " + hex); });
+    } else toast("Cor da marca: " + hex);
+  });
+});
+
+/* Reveal on scroll */
+var revealEls = document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  revealEls.forEach(function(el){ io.observe(el); });
+} else {
+  revealEls.forEach(function(el){ el.classList.add("in"); });
+}
+})();
+</script>
 </body>
 </html>
